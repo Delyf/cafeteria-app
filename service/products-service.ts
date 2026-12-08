@@ -1,6 +1,9 @@
 import { Product } from "@/types";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
+const BASE_URL =
+  typeof window !== "undefined"
+    ? ""
+    : process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
 
 const apiUrl = (path: string) => `${BASE_URL.replace(/\/$/, "")}/api${path}`;
 
