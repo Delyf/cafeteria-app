@@ -5,7 +5,8 @@ import { Product } from "@/types";
 import { CATEGORIAS } from "@/config/products";
 import { createProduct, updateProduct } from "@/service/products-service";
 
-const input = "w-full border border-zinc-700 rounded-lg p-2 bg-zinc-800 text-white placeholder-zinc-500";
+const input =
+  "w-full border border-trigo rounded-lg p-2 bg-crema text-cafe placeholder-cafe/50";
 
 export function ProductForm({ product }: { product?: Product }) {
   const router = useRouter();
@@ -41,9 +42,12 @@ export function ProductForm({ product }: { product?: Product }) {
   };
 
   return (
-    <main className="min-h-screen bg-amber-50 flex items-center justify-center p-6">
-      <form onSubmit={guardar} className="bg-white w-full max-w-md p-8 rounded-2xl shadow-lg space-y-4">
-        <h1 className="text-2xl font-bold text-amber-900">
+    <main className="flex items-center justify-center p-6">
+      <form
+        onSubmit={guardar}
+        className="bg-arena w-full max-w-md p-8 rounded-2xl space-y-4"
+      >
+        <h1 className="text-2xl font-bold text-cafe">
           {product ? "Editar producto" : "Agregar producto"}
         </h1>
 
@@ -67,21 +71,21 @@ export function ProductForm({ product }: { product?: Product }) {
         {form.imagen_url && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={form.imagen_url} alt="Vista previa"
-            className="h-32 w-full object-cover rounded-lg" />
+            className="h-32 w-full object-contain bg-crema rounded-lg" />
         )}
 
-        <label className="flex items-center gap-2 text-gray-800">
+        <label className="flex items-center gap-2 text-cafe">
           <input type="checkbox" checked={form.disponible}
             onChange={(e) => setForm({ ...form, disponible: e.target.checked })} />
           Disponible en el menú
         </label>
 
         <button disabled={guardando}
-          className="w-full bg-amber-700 text-white rounded-lg p-2 hover:bg-amber-800 disabled:opacity-60">
+          className="w-full bg-cafe text-white rounded-lg p-2 hover:bg-moka disabled:opacity-60">
           {guardando ? "Guardando..." : "Guardar"}
         </button>
 
-        {msg && <p className="text-sm text-center text-red-600">{msg}</p>}
+        {msg && <p className="text-sm text-center text-red-700">{msg}</p>}
       </form>
     </main>
   );

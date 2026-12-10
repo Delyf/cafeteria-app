@@ -16,7 +16,7 @@ export function DeleteButton({ id, nombre }: { id: number; nombre: string }) {
   };
 
   return (
-    <button onClick={eliminar} className="text-red-600 hover:underline">
+    <button onClick={eliminar} className="text-red-700 font-medium hover:underline">
       Eliminar
     </button>
   );

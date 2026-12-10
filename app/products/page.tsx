@@ -20,7 +20,7 @@ export default async function MenuPage() {
         <h1 className="text-2xl font-bold">Nuestro menú</h1>
         <Link
           href="/dashboard/products"
-          className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full"
+          className="bg-moka hover:bg-trigo hover:text-cafe text-white text-sm font-semibold px-5 py-2.5 rounded-full"
         >
           Administrar productos
         </Link>
@@ -32,7 +32,7 @@ export default async function MenuPage() {
         )}
         {Object.entries(grupos).map(([categoria, items]) => (
           <section key={categoria}>
-            <h2 className="text-xl font-semibold mb-4 text-zinc-200">{categoria}</h2>
+            <h2 className="text-xl font-semibold mb-4 text-cafe">{categoria}</h2>
             <div className="grid gap-6 sm:grid-cols-2">
               {items.map((p) => (
                 <ProductCard key={p.id} product={p} />

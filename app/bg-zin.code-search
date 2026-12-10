@@ -1,0 +1,43 @@
+# Query: bg-zin
+# ContextLines: 1
+
+11 results - 6 files
+
+app\page.tsx:
+  14          </Link>
+  15:         <Link href="/dashboard/products" className="bg-roast hover:bg-bean px-6 py-3 rounded-full">
+  16            Administrar
+
+app\dashboard\products\page.tsx:
+  21  
+  22:       <div className="bg-mocha rounded-2xl overflow-x-auto">
+  23          <table className="w-full text-left text-sm">
+  24:           <thead className="bg-roast text-zinc-300">
+  25              <tr>
+
+app\dashboard\products\components\ProductForm.tsx:
+  7  
+  8: const input = "w-full border border-zinc-700 rounded-lg p-2 bg-roast text-white placeholder-zinc-500";
+  9  
+
+app\products\[id]\page.tsx:
+  25  
+  26:       <div className="mt-6 grid gap-8 md:grid-cols-2 bg-mocha rounded-3xl p-6">
+  27          <div
+  28          className={`h-80 rounded-xl flex items-center justify-center overflow-hidden ${
+  29:            product.imagen_url ? "bg-white" : "bg-roast" }`}>
+  30            {product.imagen_url ? (
+
+  38          <div className="flex flex-col justify-center">
+  39:           <span className="self-start text-xs bg-roast text-zinc-300 px-3 py-1 rounded-full">
+  40              {product.categoria}
+
+components\Navbar.tsx:
+  17            href="/dashboard/products"
+  18:           className="bg-roast hover:bg-latte text-sm px-4 py-2 rounded-full"
+  19          >
+
+components\ProductCard.tsx:
+  8          className={`h-64 w-full sm:w-3/4 mx-auto rounded-lg flex items-center justify-center overflow-hidden ${
+  9:           product.imagen_url ? "bg-white" : "bg-roast"
+  10          }`}

@@ -1,15 +1,12 @@
 import Link from "next/link";
 import { Product } from "@/types";
-import { EMOJI_CATEGORIA } from "@/config/products";
 
 export function ProductCard({ product }: { product: Product }) {
-  const emoji = EMOJI_CATEGORIA[product.categoria ?? ""] ?? "🍽️";
-
   return (
-    <div className="bg-zinc-900 rounded-3xl p-5 flex flex-col">
+    <div className="bg-arena rounded-3xl p-5 flex flex-col">
       <div
-        className={`h-64 w-full sm:w-3/4 mx-auto rounded-lg flex items-center justify-center overflow-hidden text-7xl ${
-          product.imagen_url ? "bg-white" : "bg-zinc-800"
+        className={`h-64 w-full sm:w-3/4 mx-auto rounded-lg flex items-center justify-center overflow-hidden ${
+          product.imagen_url ? "bg-crema" : "bg-trigo"
         }`}
       >
         {product.imagen_url ? (
@@ -20,17 +17,17 @@ export function ProductCard({ product }: { product: Product }) {
             className="w-full h-full object-contain"
           />
         ) : (
-          emoji
+          <span className="text-sm text-cafe/60">Sin imagen</span>
         )}
       </div>
 
-      <h3 className="mt-4 text-sm text-zinc-100">{product.nombre}</h3>
-      <p className="text-xs text-zinc-400 mt-1 line-clamp-2">{product.descripcion}</p>
-      <p className="text-lg mt-3">MXN {product.precio}</p>
+      <h3 className="mt-4 text-base font-semibold text-cafe">{product.nombre}</h3>
+      <p className="text-sm text-cafe/70 mt-1 line-clamp-2">{product.descripcion}</p>
+      <p className="text-lg font-semibold text-cafe mt-3">MXN {product.precio}</p>
 
       <Link
         href={`/products/${product.id}`}
-        className="mt-4 self-start bg-[#0a84ff] hover:bg-blue-500 text-white text-sm font-medium px-5 py-2 rounded-full"
+        className="mt-4 self-start bg-cafe hover:bg-moka text-white text-sm font-medium px-5 py-2 rounded-full"
       >
         Detalles del producto
       </Link>
